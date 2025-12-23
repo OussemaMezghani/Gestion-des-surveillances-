@@ -1,0 +1,658 @@
+/* ---------- Variables globales ---------- */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f3f4f6;
+  --white: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #e0f2fe 0, #f9fafb 55%, #e5e7eb 100%);
+  color: var(--text-main);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Container principal ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  color: #f9fafb;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.navbar-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.navbar-subtitle {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.nav-link {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #e5e7eb;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.nav-link:hover {
+  background: rgba(148, 163, 184, 0.25);
+  transform: translateY(-1px);
+}
+
+.nav-link-active {
+  background: #f97316;
+  color: #111827;
+}
+
+.nav-button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nav-button:hover {
+  background: #e5e7eb;
+  color: #111827;
+  border-color: transparent;
+}
+
+/* ---------- Pages ---------- */
+
+.page {
+  margin-top: 20px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* ---------- Carte générique ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.2);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+/* ---------- Formulaire ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  background: #f9fafb;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+  background: #ffffff;
+}
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgba(37, 99, 235, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
+}
+
+/* ---------- Alertes ---------- */
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ---------- Page de login ---------- */
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-header {
+  margin-bottom: 16px;
+}
+
+.login-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* === (ANCIEN) CALENDRIER DES SÉANCES === */
+/* Gardé au cas où, mais plus vraiment utilisé avec le nouveau design */
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calendar {
+  padding: 16px 20px;
+}
+
+.calendar-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.calendar-weekdays span {
+  padding: 4px 0;
+}
+
+.calendar-grid {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 0;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-size: 0.8rem;
+  position: relative;
+  min-height: 40px;
+  transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+}
+
+.calendar-day .day-number {
+  display: block;
+  font-weight: 600;
+}
+
+.calendar-day .day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #2563eb;
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.calendar-day.has-seances {
+  background: #e0ebff;
+}
+
+.calendar-day.selected {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+}
+
+.calendar-day.no-seances {
+  background: #f9fafb;
+  color: #d1d5db;
+  cursor: default;
+}
+
+.calendar-day.no-seances .day-dot {
+  display: none;
+}
+
+.calendar-day:disabled {
+  cursor: default;
+}
+
+.calendar-day:not(.no-seances):hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* ---------- Résumé des vœux ---------- */
+
+.voeux-summary {
+  margin-top: 16px;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 6px;
+}
+
+.voeux-summary h2 {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.voeux-summary p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+.voeux-summary strong {
+  font-size: 1rem;
+}
+
+/* --- Bloc des séances de la semaine --- */
+
+.voeux-seances {
+  margin-top: 24px;
+}
+
+.voeux-seances h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+/* Nouveau style : lignes sous forme de mini-cartes */
+.voeux-seances .table {
+  width: 100%;
+  border-collapse: separate;       /* important pour le border-spacing */
+  border-spacing: 0 10px;          /* espace vertical entre les lignes */
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+/* En-tête plus léger */
+.voeux-seances .table thead {
+  background: transparent;
+}
+
+.voeux-seances .table thead th {
+  padding: 8px 10px;
+  font-weight: 600;
+  text-align: left;
+  color: #4b5563;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Style des lignes du body = cartes */
+.voeux-seances .table tbody tr {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.voeux-seances .table tbody td {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  color: #111827;
+}
+
+/* arrondis sur la première et la dernière cellule */
+.voeux-seances .table tbody td:first-child {
+  border-left: 1px solid #e5e7eb;
+  border-radius: 12px 0 0 12px;
+}
+
+.voeux-seances .table tbody td:last-child {
+  border-right: 1px solid #e5e7eb;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Hover de la ligne */
+.voeux-seances .table tbody tr:hover td {
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Alignement plus joli pour les chiffres (cols 5, 6) */
+.voeux-seances .table tbody td:nth-child(5),
+.voeux-seances .table tbody td:nth-child(6) {
+  text-align: center;
+}
+
+/* Bouton "Choisir cette séance" */
+.btn-small {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn-small:hover {
+  background: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-small:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Badges "Disponible" / "Saturée" / "Indisponible (PHP)" */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* pour la séance PHP "indisponible" */
+.badge-secondary {
+  background: #e5edff;
+  color: #1d4ed8;
+}
+
+/* Header de la carte Emplois */
+.emplois-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.emplois-header h2 {
+  margin: 0;
+}
+
+/* Tableau de l'emploi : même style que les autres tables */
+.emplois-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.emplois-table th,
+.emplois-table td {
+  padding: 10px 14px;
+}
+
+/* Bouton à cacher pendant l'impression */
+.no-print {
+  /* visible à l'écran */
+}
+
+@media print {
+  .navbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+}
+
+.btn-danger {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f97373;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #f54949;
+  transform: translateY(-1px);
+}
+
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* En impression on masque la colonne Actions et le bouton */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+.chat-container {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 16px;
+  gap: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  max-width: 80%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.chat-bubble.user {
+  background: #2563eb;
+  color: #fff;
+  margin-left: auto;
+}
+
+.chat-bubble.bot {
+  background: #f3f4f6;
+  color: #111827;
+  margin-right: auto;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+}
+
+.chat-input button {
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.chat-input button:hover {
+  background: #2563eb;
+  color: #fff;
+}
